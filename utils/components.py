@@ -13,7 +13,7 @@ class UIComponents:
                     cat_options = ["Eating Out", "Food", "Transport", "Shopping", "Entertainment", "Health", "Bills", "Rent", "Groceries", "Other"]
                     category = st.selectbox("Category", cat_options, key=f"cat_{user_filter}")
                 with c2:
-                    amount = st.number_input("Amount ($)", min_value=0.0, step=0.01, key=f"amt_{user_filter}")
+                    amount = st.number_input("Amount (₪)", min_value=0.0, step=0.01, key=f"amt_{user_filter}")
                 
                 # Row 2: Description
                 description = st.text_input("What was this for?", placeholder="e.g., Weekly groceries", key=f"desc_{user_filter}")
@@ -24,14 +24,14 @@ class UIComponents:
                 if submit:
                     # Validation Logic
                     if amount <= 0:
-                        st.error("Please enter an amount greater than $0.")
+                        st.error("Please enter an amount greater than ₪0.")
                     elif len(description.strip()) < 3:
                         st.error("Please provide a more descriptive note (min 3 chars).")
                     else:
                         try:
                             # Use Cloud Method
                             DataEngine.add_expense_to_cloud(category, amount, description, user_filter)
-                            st.toast(f"✅ Success! ${amount:.2f} synced to Cloud.", icon="☁️")
+                            st.toast(f"✅ Success! ₪{amount:.2f} synced to Cloud.", icon="☁️")
                             return True
                         except Exception as e:
                             st.error(f"Error syncing to Google Sheets: {e}")

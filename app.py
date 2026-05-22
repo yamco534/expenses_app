@@ -88,18 +88,23 @@ with tab_dashboard:
     st.header(f"Financial Health - {selected_month}")
     if not filtered_df.empty:
         total_spent = filtered_df['amount'].sum()
-        st.metric(f"Total Expenditure", f"${total_spent:,.2f}")
+        st.metric(f"Total Expenditure", f"₪{total_spent:,.2f}")
         
+        # Row 1: Key Distributions
         c1, c2 = st.columns(2)
         with c1:
             cat_totals_global = DataEngine.get_totals_by_category(filtered_df)
-            fig_global = px.pie(cat_totals_global, values='amount', names='category', title="Global Category Split", hole=0.5)
+            fig_global = px.pie(cat_totals_global, values='amount', names='category', 
+                                title="Spending Split by Category", hole=0.5,
+                                color_discrete_sequence=px.colors.qualitative.Prism)
+            fig_global.update_layout(margin=dict(t=40, b=0, l=0, r=0))
             st.plotly_chart(fig_global, use_container_width=True)
         with c2:
             user_totals = DataEngine.get_totals_by_user(filtered_df)
-            fig_user = px.pie(user_totals, values='amount', names='user', title="Spending by Person", 
+            fig_user = px.pie(user_totals, values='amount', names='user', title="Spending Split by Person", 
                               color_discrete_map={'Yamco':'#1f77b4', 'Tinoy':'#e377c2', 'Shared':'#2ca02c'},
                               hole=0.5)
+            fig_user.update_layout(margin=dict(t=40, b=0, l=0, r=0))
             st.plotly_chart(fig_user, use_container_width=True)
             
         st.subheader("📊 Spending Velocity")
@@ -108,7 +113,7 @@ with tab_dashboard:
                             title="Daily Spending Trend",
                             line_shape='spline',
                             color_discrete_sequence=['#1f77b4'])
-        fig_trend.update_layout(xaxis_title="Date", yaxis_title="Amount ($)", margin=dict(t=40, b=0, l=0, r=0))
+        fig_trend.update_layout(xaxis_title="Date", yaxis_title="Amount (₪)", margin=dict(t=40, b=0, l=0, r=0))
         st.plotly_chart(fig_trend, use_container_width=True)
 
         st.subheader(f"Complete Ledger ({selected_month})")

@@ -11,15 +11,18 @@ from datetime import datetime
 class DataEngine:
     @staticmethod
     def get_connection():
-        # This uses the 'gsheets' configuration from secrets.toml
+        # Using the direct URL from secrets to ensure connection stability
         return st.connection("gsheets", type=GSheetsConnection)
 
     @staticmethod
     def get_expenses_df():
         conn = DataEngine.get_connection()
         try:
-            # TTL=0 ensures we always get the freshest data from the cloud
-            df = conn.read(ttl=0)
+            # We explicitly pass the URL from secrets here to avoid "Spreadsheet not specified" error
+            df = conn.read(
+                spreadsheet=st.secrets["gsheets"]["spreadsheet"],
+                ttl=0
+            )
             
             if df.empty:
                 return pd.DataFrame(columns=["id", "date", "category", "amount", "description", "expense_type", "user"])
