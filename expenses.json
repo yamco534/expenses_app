@@ -1,0 +1,22 @@
+{
+  "expenses": [
+    {
+      "id": 1,
+      "date": "2026-05-21",
+      "category": "Food",
+      "amount": 15.5,
+      "description": "Lunch",
+      "expense_type": "Variable",
+      "user": "Yamco"
+    },
+    {
+      "id": 2,
+      "date": "2026-05-21",
+      "category": "Utilities",
+      "amount": 100.0,
+      "description": "Electricity bill",
+      "expense_type": "Fixed",
+      "user": "Shared"
+    }
+  ]
+}
